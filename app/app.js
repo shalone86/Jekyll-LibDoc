@@ -110,6 +110,20 @@ function normalizeTabOrder(order) {
 let data = normalize(store.get('data', null));
 let settings = { owner: '', repo: '', branch: 'main', folder: 'Todo', token: '', tabOrder: DEFAULT_TAB_ORDER, ...store.get('settings', {}) };
 settings.tabOrder = normalizeTabOrder(settings.tabOrder);
+
+// Areas of the app you can hide (only hidden, never deleted): sections of Today and the other tabs.
+const AREAS = [
+  ['Today', [['daily', 'Daily habits'], ['todo', 'To do'], ['today-symptoms', 'Symptoms today']]],
+  ['Tabs', [['notes', 'Notes'], ['limits', 'Limits'], ['buy', 'To buy'], ['albums', 'Albums'], ['projects', 'Projects'], ['archive', 'Archive'], ['symptoms', 'Symptoms']]],
+];
+const hiddenAreas = () => (Array.isArray(settings.hidden) ? settings.hidden : []);
+const isShown = (key) => !hiddenAreas().includes(key);
+// The page's CSS does the hiding, keyed off this attribute (see "Hidden areas" in style.css).
+function applyHidden() {
+  document.body.dataset.hide = hiddenAreas().join(' ');
+  if (!isShown(currentView)) showView(firstShownTab());
+}
+const firstShownTab = () => ['today', ...settings.tabOrder].find((v) => v === 'today' || isShown(v)) || 'today';
 let lastSyncedSha = store.get('lastSyncedSha', null);
 // The commit we last synced with, and whether this device has changes GitHub hasn't seen yet.
 // Together they let the once-a-minute check stop after a single small request when nothing changed.
@@ -3120,10 +3134,33 @@ $('#session-form').addEventListener('submit', (e) => {
 
 const dialog = $('#settings');
 const form = $('#settings-form');
+function renderAreaUI() {
+  const todaySections = AREAS[0][1].map(([k]) => k);
+  fill($('#area-list'), AREAS.map(([group, items]) => el('div', { class: 'area-group' },
+    el('p', { class: 'hint' }, group === 'Today' ? 'Sections on the Today screen' : 'Bottom menu tabs'),
+    items.map(([key, label]) => {
+      const shown = isShown(key);
+      // Keep at least one Today section, so Today is never empty.
+      const last = todaySections.includes(key) && shown && todaySections.filter(isShown).length === 1;
+      return el('label', { class: 'area-item' },
+        el('input', {
+          type: 'checkbox', ...(shown ? { checked: '' } : {}), ...(last ? { disabled: '' } : {}), 'aria-label': `Show ${label}`,
+          onchange: (e) => {
+            const hidden = new Set(hiddenAreas());
+            if (e.target.checked) hidden.delete(key); else hidden.add(key);
+            settings.hidden = [...hidden];
+            store.set('settings', settings);
+            applyHidden();
+            renderAreaUI();
+          },
+        }), label);
+    }))));
+}
 function openSettings() {
   for (const key of ['owner', 'repo', 'branch', 'folder', 'token']) form[key].value = settings[key] || '';
   $('#settings-error').hidden = true;
   renderTabOrderUI();
+  renderAreaUI();
   dialog.showModal();
 }
 $('#open-settings').addEventListener('click', openSettings);
@@ -3176,6 +3213,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 }
 
 seedCategories();
-try { renderTabs(); showView(settings.tabOrder[0] || 'today'); } catch (err) { console.error('tabs init failed', err); showView('today'); }
+try { renderTabs(); showView(firstShownTab()); applyHidden(); } catch (err) { console.error('tabs init failed', err); showView('today'); }
 render();
 sync();

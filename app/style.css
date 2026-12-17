@@ -534,3 +534,20 @@ dialog.doctor { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh
 .note-editor table { border-collapse: collapse; margin-bottom: 0.8em; }
 .note-editor th, .note-editor td { border: 1px solid var(--line); padding: 4px 8px; }
 .note-editor img { max-width: 100%; }
+
+/* Hidden areas: Settings → "Show or hide parts of the app" sets body[data-hide] to the hidden ones. */
+body[data-hide~="daily"] #sec-daily, body[data-hide~="daily"] .jump [data-target="sec-daily"],
+body[data-hide~="todo"] #sec-todo, body[data-hide~="todo"] .jump [data-target="sec-todo"],
+body[data-hide~="today-symptoms"] #sec-symptoms, body[data-hide~="today-symptoms"] .jump [data-target="sec-symptoms"],
+body[data-hide~="notes"] .tabs [data-view="notes"],
+body[data-hide~="limits"] .tabs [data-view="limits"],
+body[data-hide~="buy"] .tabs [data-view="buy"], body[data-hide~="buy"] #due-buys,
+body[data-hide~="albums"] .tabs [data-view="albums"],
+body[data-hide~="projects"] .tabs [data-view="projects"],
+body[data-hide~="archive"] .tabs [data-view="archive"],
+body[data-hide~="symptoms"] .tabs [data-view="symptoms"],
+body[data-hide~="albums"][data-hide~="projects"] #dust { display: none !important; }
+.area-group + .area-group { margin-top: 8px; }
+.area-group .hint { margin: 0 0 4px; }
+.area-item { display: flex; align-items: center; gap: 10px; padding: 7px 4px; font-size: 15px; }
+.area-item input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
