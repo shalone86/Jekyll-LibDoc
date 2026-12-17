@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <header class="top">
@@ -336,6 +336,9 @@
         <label>Branch <input name="branch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="main"></label>
         <label>Folder <input name="folder" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Todo"></label>
       </div>
+      <p class="hint">Show or hide parts of the app</p>
+      <div id="area-list" class="tab-order"></div>
+      <p class="hint">Hiding only hides: nothing is deleted, and ticking a box brings it back.</p>
       <p class="hint">Bottom menu order</p>
       <div id="tab-order" class="tab-order"></div>
       <p class="hint">Tap ▲ or ▼ on a menu item to move it up or down.</p>
@@ -352,6 +355,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>

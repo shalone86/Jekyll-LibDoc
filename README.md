@@ -18,6 +18,7 @@ A small to-do app for your phone that backs everything up to a GitHub repository
 - **Which album?** When you check a daily habit marked with 🎵 (Daily → Edit → 🎵), the app asks which album you worked on and lets you add a note. Unchecking takes that session back.
 - **To buy tab:** things to buy later, each with a *when* (someday, **when 100% VA pay**, a month, a season, or tax time in April) and an optional cost. Items are grouped by month with cost totals. When an item's month arrives it shows as one line at the top of Today and a count on the tab; tap **Later** to push it back a month. Checking an item marks it bought and archives it.
 - **Limits** (bottom of Today): things with a maximum, like a pill you can take once every 6 hours or 2 oz of wine an hour and 4 oz a day. Each shows how much you've had against each rule and, when you're at a limit, the time you can have more. Logging past a limit needs a second tap.
+- **Show or hide parts of the app:** Settings has a tick box for each Today section (Daily, To do, Symptoms today) and each tab (Notes, Limits, To buy, Albums, Projects, Archive, Symptoms). Hiding only hides, nothing is deleted, and ticking it again brings it back. It is a setting of the device you change it on.
 - **Archive:** everything you've finished, grouped by day, with totals. You can move any task back to your list.
 - Drag the `⋮⋮` handle to reorder items. Tap an item's text to edit it.
 - Works offline. Changes are saved on the device and sent to GitHub after every edit, or as soon as the phone is back online.
